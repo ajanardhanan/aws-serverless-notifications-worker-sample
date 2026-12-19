@@ -2,7 +2,7 @@ import {
   resolveDynamoTarget,
   runWithSandboxContext,
   type SnsMessageAttributeValue,
-} from '../../../drydock-platform/packages/routing-sdk/src/index.ts';
+} from './lib/drydock-routing/index.ts';
 
 export interface NotificationReceipt {
   eventId: string;
