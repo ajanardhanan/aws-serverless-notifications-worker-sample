@@ -1,0 +1,9 @@
+{
+  "name": "aws-serverless-notifications-worker-sample",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Library Notifications SNS->SQS Worker with AWS-native SNS Filter Policy isolation for Pismo DryDock",
+  "scripts": {
+    "test": "node --test ./tests/*.test.ts"
+  }
+}

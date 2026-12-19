@@ -1,0 +1,10 @@
+name: notifications-worker
+domain: communications
+kind: sns-sqs-worker
+runtime: dual
+dependsOn: []
+subscribesTopic: library-domain-events
+baselineQueueName: notifications-worker-baseline-queue
+dataStores:
+  - engine: dynamodb
+    name: notification_receipts

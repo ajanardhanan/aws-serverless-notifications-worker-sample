@@ -1,0 +1,79 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: 'AWS::Serverless-2016-10-31'
+Description: >
+  Library Notifications Worker — Async SNS -> SQS worker consuming FineAssessed,
+  LoanCreated, and BookQuarantineRequested events with AWS-native SNS Filter Policy isolation.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: staging
+  SandboxId:
+    Type: String
+    Default: ''
+  DomainEventsTopicArn:
+    Type: String
+
+Conditions:
+  IsEphemeral: !Not [!Equals [!Ref SandboxId, '']]
+
+Resources:
+  NotificationsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !If [IsEphemeral, !Sub 'notifications-worker-${SandboxId}-queue', !Sub 'notifications-worker-${Stage}-queue']
+      VisibilityTimeout: 60
+
+  NotificationsTopicSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref DomainEventsTopicArn
+      Protocol: sqs
+      Endpoint: !GetAtt NotificationsQueue.Arn
+      FilterPolicyScope: MessageAttributes
+      FilterPolicy: !If
+        - IsEphemeral
+        - sandbox_id: [!Ref SandboxId]
+          event_type: [FineAssessed, LoanCreated, BookQuarantineRequested]
+        - sandbox_id: [{ exists: false }]
+          event_type: [FineAssessed, LoanCreated, BookQuarantineRequested]
+
+  NotificationReceiptsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !If [IsEphemeral, !Sub '${SandboxId}_notification_receipts', !Sub '${Stage}_notification_receipts']
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: eventId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: eventId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAtEpoch
+        Enabled: true
+
+  NotificationsWorkerFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: true
+        Target: 'es2022'
+        EntryPoints: [index.ts]
+    Properties:
+      FunctionName: !If [IsEphemeral, !Sub 'notifications-worker-${SandboxId}', !Sub '${Stage}-notifications-worker']
+      CodeUri: src/
+      Handler: index.handler
+      Runtime: nodejs24.x
+      Environment:
+        Variables:
+          SANDBOX_ID: !Ref SandboxId
+          RECEIPTS_TABLE: !Ref NotificationReceiptsTable
+      Events:
+        SqsTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt NotificationsQueue.Arn
+            BatchSize: 5
