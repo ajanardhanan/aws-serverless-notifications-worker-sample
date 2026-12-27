@@ -1,4 +1,4 @@
-# Design — LIB-208: Scheduled Recall & Branch Maintenance Closure (Forced Early Return + Bulk Due-Date Extension
+# Design — LIB-208: Recall & Extension Orchestration
 > Repository: `ajanardhanan/aws-serverless-notifications-worker-sample` | SME: Member Notifications SME (@notifications-codeowners) | Domain: communications (async-worker)
 
 ## Interfaces & Events
