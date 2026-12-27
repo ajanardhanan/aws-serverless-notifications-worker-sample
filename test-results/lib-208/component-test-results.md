@@ -7,17 +7,17 @@
 | **Source Modified** | `src/index.ts` |
 | **Component Test File** | `tests/component/lib-208.component.test.ts` |
 | **DryDock Sandbox** | `lib-208` (https://drydock-deploy-platform-421581751516.us-central1.run.app) |
-| **Executed At** | 2026-12-27T01:39:54.697Z |
-| **Result** | **0 Passed / 1 Failed** (850ms) |
+| **Executed At** | 2026-12-27T01:41:03.470Z |
+| **Result** | **0 Passed / 1 Failed** (562ms) |
 
 ## Executed Test Cases
 | Suite | Test Case | Status | Duration |
 |---|---|---|---|
-| Component Test (node --test) | aws-serverless-notifications-worker-sample: tests/service.test.ts + tests/component/lib-208.component.test.ts | **FAIL** | 850ms |
+| Component Test (node --test) | aws-serverless-notifications-worker-sample: tests/service.test.ts + tests/component/lib-208.component.test.ts | **FAIL** | 562ms |
 
 ## Raw `node --test` Runner Output
 ```text
-file:///tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335603912-bbbb/src/index.ts:256
+file:///tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335671694-9d39/src/index.ts:256
 export function evaluateLIB208Policy(input                   )                     {
        ^
 
@@ -34,8 +34,8 @@ SyntaxError: Identifier 'evaluateLIB208Policy' has already been declared
     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335603912-bbbb/tests/component/lib-208.component.test.ts (635.189115ms)
-file:///tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335603912-bbbb/src/index.ts:256
+✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335671694-9d39/tests/component/lib-208.component.test.ts (369.12967ms)
+file:///tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335671694-9d39/src/index.ts:256
 export function evaluateLIB208Policy(input                   )                     {
        ^
 
@@ -52,7 +52,7 @@ SyntaxError: Identifier 'evaluateLIB208Policy' has already been declared
     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335603912-bbbb/tests/service.test.ts (581.050317ms)
+✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335671694-9d39/tests/service.test.ts (325.61297ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 0
@@ -60,15 +60,15 @@ Node.js v24.24.0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 700.957129
+ℹ duration_ms 389.712252
 
 ✖ failing tests:
 
 test at tests/component/lib-208.component.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335603912-bbbb/tests/component/lib-208.component.test.ts (635.189115ms)
+✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335671694-9d39/tests/component/lib-208.component.test.ts (369.12967ms)
   'test failed'
 
 test at tests/service.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335603912-bbbb/tests/service.test.ts (581.050317ms)
+✖ /tmp/sdd-repo-aws-serverless-notifications-worker-sample-1798335671694-9d39/tests/service.test.ts (325.61297ms)
   'test failed'
 ```
